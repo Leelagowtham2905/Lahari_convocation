@@ -1,0 +1,245 @@
+/* ==========================================================================
+   SCENE 1 — CONFIDENTIAL CASE FILE COVER
+   ========================================================================== */
+
+.dossier-stage {
+  min-height: 100vh;
+  padding-top: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-cover {
+  width: 100%;
+  min-height: calc(100vh - 56px);
+  display: none;
+}
+
+.scene-cover.active {
+  display: flex;
+}
+
+.desk-surface {
+  width: 100%;
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  /* Warm wooden desk */
+  background:
+    radial-gradient(circle at 50% 35%, rgba(122, 82, 60, 0.35), rgba(32, 19, 14, 0.92)),
+    repeating-linear-gradient(
+      90deg,
+      #3b2419 0px,
+      #42291d 28px,
+      #362016 56px
+    );
+  perspective: 1800px;
+}
+
+.case-file-wrapper {
+  position: relative;
+  width: min(500px, 94vw);
+  min-height: 620px;
+  transform-style: preserve-3d;
+}
+
+.case-file-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px 14px 14px 8px;
+  background: var(--ivory);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(217, 197, 143, 0.4);
+}
+
+.case-file-front {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  border-radius: 8px 14px 14px 8px;
+  padding: 28px 24px;
+  background: linear-gradient(145deg, #644338 0%, #4b3128 55%, #3a241d 100%);
+  border: 1px solid rgba(217, 197, 143, 0.35);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.45),
+    12px 18px 42px rgba(0, 0, 0, 0.55);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease 0.7s;
+  backface-visibility: hidden;
+  display: flex;
+}
+
+.case-file-wrapper.is-opening .case-file-front {
+  transform: rotateY(-135deg);
+  opacity: 0;
+}
+
+/* Subtle leather grain overlay */
+.leather-grain {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.14;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 0);
+  background-size: 6px 6px;
+}
+
+/* Manila/Leather folder tab */
+.folder-tab {
+  position: absolute;
+  top: 28px;
+  right: -18px;
+  writing-mode: vertical-rl;
+  background: #4b3128;
+  color: var(--gold);
+  font-family: var(--font-legal);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding: 12px 6px;
+  border-radius: 0 6px 6px 0;
+  border: 1px solid rgba(217, 197, 143, 0.35);
+  border-left: none;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.cover-inner-frame {
+  position: relative;
+  width: 100%;
+  border: 1.5px solid rgba(217, 197, 143, 0.45);
+  border-radius: 6px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--gold);
+}
+
+.scales-emblem {
+  margin-bottom: 10px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.confidential-stamp {
+  font-family: var(--font-legal);
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: #d66873;
+  border: 2px solid #d66873;
+  padding: 4px 14px;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+  margin-bottom: 18px;
+  opacity: 0.92;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.5vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin: 0 0 6px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.cover-subtitle {
+  font-family: var(--font-legal);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgba(245, 235, 221, 0.75);
+  margin: 0 0 22px;
+}
+
+.case-meta {
+  width: 100%;
+  margin: 0 0 26px;
+  padding: 14px 16px;
+  background: rgba(24, 14, 10, 0.32);
+  border: 1px solid rgba(217, 197, 143, 0.25);
+  border-radius: 6px;
+  text-align: left;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(217, 197, 143, 0.2);
+}
+
+.meta-row:last-child {
+  border-bottom: none;
+}
+
+.meta-row dt {
+  font-family: var(--font-legal);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(217, 197, 143, 0.78);
+}
+
+.meta-row dd {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ivory);
+  text-align: right;
+}
+
+.cover-actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.open-case-btn {
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.open-case-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+}
+
+.open-case-btn:active {
+  transform: translateY(0);
+}
+
+/* Burgundy Wax Seal */
+.wax-seal {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a84f5b, var(--burgundy-dark));
+  border: 2px solid rgba(217, 197, 143, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--gold);
+  transform: rotate(-10deg);
+}

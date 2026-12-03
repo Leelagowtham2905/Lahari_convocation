@@ -1,0 +1,225 @@
+/* ==========================================================================
+   BOOK SHELL, 3D PAGE-FLIP TRANSITIONS & SCENE 2 (OPENING STATEMENT)
+   ========================================================================== */
+
+.book-shell {
+  position: relative;
+  width: min(1120px, 95vw);
+  min-height: calc(100vh - 140px);
+  margin: 18px auto 78px;
+  perspective: 2200px;
+}
+
+.book-spine-shadow {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 14px;
+  background: linear-gradient(90deg, rgba(46, 31, 26, 0.25), transparent);
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 8px 0 0 8px;
+}
+
+.book-page {
+  display: none;
+  width: 100%;
+  min-height: calc(100vh - 140px);
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+.book-page.active {
+  display: block;
+  animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.book-page.flip-out-next {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  animation: pageFlipOutNext 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.book-page.flip-out-prev {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  animation: pageFlipOutPrev 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: rotateY(14deg) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes pageFlipOutNext {
+  from {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: rotateY(-75deg);
+  }
+}
+
+@keyframes pageFlipOutPrev {
+  from {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: rotateY(35deg);
+  }
+}
+
+/* Paper Surfaces */
+.page-paper {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 140px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.ivory-paper {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(232, 200, 192, 0.22), transparent 45%),
+    var(--ivory);
+}
+
+.pure-ivory-paper {
+  background: var(--ivory-light);
+}
+
+.blush-ivory-paper {
+  background: linear-gradient(160deg, var(--ivory) 0%, var(--blush-soft) 100%);
+}
+
+.blush-paper {
+  background: linear-gradient(155deg, var(--blush-soft) 0%, var(--blush) 100%);
+}
+
+/* ==========================================================================
+   SCENE 2 — OPENING STATEMENT
+   ========================================================================== */
+.page-doodle {
+  position: absolute;
+  font-size: 2rem;
+  color: rgba(140, 65, 75, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+.doodle-tl {
+  top: 18px;
+  left: 22px;
+}
+
+.doodle-br {
+  bottom: 18px;
+  right: 24px;
+}
+
+.opening-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  min-height: calc(100vh - 230px);
+}
+
+.turn-page-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--burgundy);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 20px rgba(140, 65, 75, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.turn-page-cta:hover {
+  background: var(--burgundy-dark);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Bottom Navigation Bar
+   ========================================================================== */
+.book-nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(59, 37, 30, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 197, 143, 0.28);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.nav-arrow-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 197, 143, 0.3);
+  background: rgba(245, 235, 221, 0.08);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-arrow-btn:hover:not(:disabled) {
+  background: rgba(217, 197, 143, 0.22);
+}
+
+.nav-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nav-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(245, 235, 221, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-dot.active {
+  background: var(--gold);
+  transform: scale(1.25);
+}

@@ -1,0 +1,470 @@
+/* ==========================================================================
+   SCENES 4–8: FAMILY, SISTER, WITNESSES, FINAL VERDICT, BROTHER'S LETTER
+   ========================================================================== */
+
+.scrapbook-header {
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   SCENE 4 — HER FAMILY
+   ========================================================================== */
+.family-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.mini-polaroid-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.mini-polaroid-row img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 3px;
+  padding: 5px 5px 12px;
+  background: #fffdf9;
+  box-shadow: 0 4px 12px rgba(46, 31, 26, 0.14);
+}
+
+/* ==========================================================================
+   ENVELOPE & SEALED LETTER INTERACTION (SCENES 4, 5, 8)
+   ========================================================================== */
+.envelope-container {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  background: #fdf8f0;
+  border: 1px solid rgba(140, 65, 75, 0.22);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.envelope-sealed-view {
+  padding: 44px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #f3e4d3 0%, #faefe2 100%);
+  position: relative;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: linear-gradient(135deg, rgba(140, 65, 75, 0.08), rgba(217, 197, 143, 0.2));
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+
+.envelope-label {
+  font-family: var(--font-hand);
+  font-size: 1.55rem;
+  color: var(--espresso-dark);
+  margin: 14px 0 18px;
+}
+
+.wax-seal-btn {
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: var(--burgundy);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 16px rgba(140, 65, 75, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.wax-seal-btn:hover {
+  transform: scale(1.04);
+  background: var(--burgundy-dark);
+}
+
+.heart-seal-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  background: radial-gradient(circle at 35% 35%, #d66873, var(--burgundy));
+  color: #fff;
+  font-size: 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(140, 65, 75, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.heart-seal-btn:hover {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.tap-hint {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.letter-unfolded {
+  display: none;
+  padding: 28px 26px;
+  background: #fffdf9;
+  animation: letterReveal 0.55s ease forwards;
+}
+
+.envelope-container.is-open .envelope-sealed-view {
+  display: none;
+}
+
+.envelope-container.is-open .letter-unfolded {
+  display: block;
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-body p {
+  margin: 0 0 14px;
+  font-family: var(--font-editorial);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   SCENE 5 — HER SISTER
+   ========================================================================== */
+.floral-corner {
+  position: absolute;
+  font-size: 1.8rem;
+  color: rgba(140, 65, 75, 0.25);
+  pointer-events: none;
+}
+
+.floral-corner.top-left {
+  top: 16px;
+  left: 20px;
+}
+
+.floral-corner.bottom-right {
+  bottom: 16px;
+  right: 20px;
+}
+
+.sister-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: center;
+  min-height: calc(100vh - 230px);
+}
+
+/* ==========================================================================
+   SCENE 6 — THE WITNESS STATEMENTS
+   ========================================================================== */
+.witness-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.witness-card {
+  perspective: 1100px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.witness-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 330px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.witness-card.is-flipped .witness-card-inner {
+  transform: rotateY(180deg);
+}
+
+.witness-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: #fffdf9;
+  border: 1px solid rgba(88, 59, 50, 0.16);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.witness-face.back {
+  transform: rotateY(180deg);
+  background: var(--ivory-light);
+  justify-content: space-between;
+}
+
+.witness-photo-box {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--blush-soft);
+  margin: 8px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.witness-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.witness-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--espresso-dark);
+  margin: 0;
+}
+
+.witness-statement-text {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 10px 0;
+}
+
+.witness-signature {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--burgundy-dark);
+  border-top: 1px dashed rgba(88, 59, 50, 0.25);
+  padding-top: 8px;
+}
+
+/* ==========================================================================
+   SCENE 7 — THE FINAL VERDICT
+   ========================================================================== */
+.verdict-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.certificate-frame {
+  position: relative;
+  width: min(760px, 100%);
+  padding: 16px;
+  background: linear-gradient(135deg, var(--gold), #efe2be, var(--gold-deep));
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(46, 31, 26, 0.22);
+  z-index: 2;
+}
+
+.certificate-inner {
+  background: var(--ivory-light);
+  border: 2px solid var(--gold-deep);
+  border-radius: 6px;
+  padding: clamp(24px, 4vw, 46px);
+  text-align: center;
+}
+
+.cert-court {
+  font-family: var(--font-legal);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--burgundy);
+  margin: 0;
+}
+
+.cert-divider {
+  font-size: 1.2rem;
+  color: var(--gold-deep);
+  margin: 10px 0 18px;
+}
+
+.cert-citation {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.3vw, 1.45rem);
+  font-weight: 600;
+  color: var(--espresso-dark);
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+.verdict-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: rgba(140, 65, 75, 0.08);
+  border: 1.5px solid var(--burgundy);
+  margin-bottom: 20px;
+}
+
+.verdict-label {
+  font-family: var(--font-legal);
+  font-size: 0.85rem;
+  color: var(--espresso);
+}
+
+.verdict-value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--burgundy-dark);
+  letter-spacing: 0.08em;
+}
+
+.cert-closing {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+}
+
+.cert-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(181, 155, 92, 0.35);
+}
+
+.cert-seal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px dashed var(--gold-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-legal);
+  font-size: 0.72rem;
+  color: var(--espresso);
+}
+
+.approved-stamp {
+  font-family: var(--font-legal);
+  font-size: 1.4rem;
+  letter-spacing: 0.16em;
+  color: var(--burgundy);
+  border: 3px solid var(--burgundy);
+  padding: 6px 18px;
+  border-radius: 6px;
+  transform: rotate(-10deg) scale(1.6);
+  opacity: 0;
+}
+
+.approved-stamp.is-stamped {
+  animation: stampLand 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stampLand {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(2.2);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.95);
+  }
+  100% {
+    opacity: 0.92;
+    transform: rotate(-10deg) scale(1);
+  }
+}
+
+/* ==========================================================================
+   SCENE 8 — A LETTER FROM HER BROTHER
+   ========================================================================== */
+.brother-stage {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.brother-preface {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--espresso);
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.brother-letter-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.forever-action {
+  margin-top: 26px;
+  text-align: center;
+}
+
+.forever-btn {
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--burgundy), var(--espresso));
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 10px 24px rgba(88, 59, 50, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forever-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(88, 59, 50, 0.36);
+}
+
+.forever-toast {
+  margin: 12px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--burgundy-dark);
+  min-height: 24px;
+}

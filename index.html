@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>THE LAHARI DOSSIER — Vennam Lahari (BBA LL.B., 2021–2026)</title>
+  <meta name="description" content="A personal digital graduation keepsake for Vennam Lahari — BBA LL.B., KL University (2021–2026)." />
+
+  <!-- Google Fonts: Editorial, Handwritten, Legal, and Spotify-inspired clean sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/cover.css" />
+  <link rel="stylesheet" href="css/book.css" />
+  <link rel="stylesheet" href="css/investigation.css" />
+  <link rel="stylesheet" href="css/scrapbook.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Top Floating Controls (Audio, Home, Progress) -->
+  <header class="dossier-topbar" id="topbar" aria-label="Dossier controls">
+    <button class="topbar-btn" id="homeBtn" type="button" title="Return to Case Cover" aria-label="Return to Case Cover">
+      <span class="btn-icon" aria-hidden="true">⌂</span>
+      <span class="btn-label">Cover</span>
+    </button>
+
+    <div class="progress-wrap" aria-live="polite">
+      <span class="page-counter" id="pageCounter">CASE COVER</span>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="topbar-btn" id="langToggleBtn" type="button" aria-pressed="false" title="Switch between English and Telugu">
+        <span class="btn-icon" aria-hidden="true">🌐</span>
+        <span class="btn-label" id="langLabel">తెలుగు</span>
+      </button>
+      <button class="topbar-btn" id="audioToggleBtn" type="button" aria-pressed="false" title="Toggle background music &amp; page sounds">
+        <span class="btn-icon" id="audioIcon" aria-hidden="true">♪</span>
+        <span class="btn-label" id="audioLabel">Sound Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3D Stage -->
+  <main class="dossier-stage" id="dossierStage">
+    <!-- SCENE 1: CONFIDENTIAL CASE FILE COVER -->
+    <section class="scene scene-cover active" id="scene-0" data-scene="0" aria-label="Confidential Case File Cover">
+      <div class="desk-surface">
+        <div class="case-file-wrapper" id="caseFileWrapper">
+          <!-- Back/Inside peek -->
+          <div class="case-file-back"></div>
+
+          <!-- Front Leather Cover (flips open in 3D) -->
+          <div class="case-file-front" id="caseFileFront">
+            <div class="leather-grain"></div>
+            <div class="folder-tab">KL-2021-2026</div>
+
+            <div class="cover-inner-frame">
+              <!-- Embossed Gold Scales of Justice -->
+              <div class="scales-emblem" aria-hidden="true">
+                <svg viewBox="0 0 120 90" width="76" height="58" fill="none">
+                  <path d="M60 10V76M36 76H84M22 28H98" stroke="#D9C58F" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M22 28L12 52H32L22 28Z" stroke="#D9C58F" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M98 28L88 52H108L98 28Z" stroke="#D9C58F" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M10 52C10 58 34 58 34 52" stroke="#D9C58F" stroke-width="2"/>
+                  <path d="M86 52C86 58 110 58 110 52" stroke="#D9C58F" stroke-width="2"/>
+                  <circle cx="60" cy="10" r="4" fill="#D9C58F"/>
+                </svg>
+              </div>
+
+              <div class="confidential-stamp" aria-label="Confidential">CONFIDENTIAL</div>
+
+              <h1 class="cover-title">THE LAHARI DOSSIER</h1>
+              <p class="cover-subtitle">OFFICIAL CONVOCATION &amp; MEMORY ARCHIVE</p>
+
+              <dl class="case-meta">
+                <div class="meta-row">
+                  <dt>CASE NO.</dt>
+                  <dd>KL-2021-2026</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>SUBJECT</dt>
+                  <dd>VENNAM LAHARI</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>QUALIFICATION</dt>
+                  <dd>BBA LL.B.</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>INSTITUTION</dt>
+                  <dd>KL UNIVERSITY • 2021–2026</dd>
+                </div>
+              </dl>
+
+              <div class="cover-actions">
+                <button class="open-case-btn" id="openCaseBtn" type="button">
+                  OPEN YOUR CASE FILE
+                </button>
+              </div>
+
+              <!-- Burgundy Wax Seal -->
+              <div class="wax-seal" aria-hidden="true">
+                <span>VL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK CONTAINER FOR SCENES 2–8 -->
+    <div class="book-shell hidden" id="bookShell" aria-hidden="true">
+      <div class="book-spine-shadow"></div>
+
+      <!-- SCENE 2: OPENING STATEMENT -->
+      <section class="scene book-page" id="scene-1" data-scene="1" aria-label="Opening Statement">
+        <div class="page-paper ivory-paper">
+          <div class="page-doodle doodle-tl" aria-hidden="true">✿</div>
+          <div class="page-doodle doodle-br" aria-hidden="true">❀</div>
+
+          <div class="opening-grid">
+            <div class="opening-text">
+              <span class="legal-tag">EXHIBIT 00 • OPENING STATEMENT</span>
+              <h2 class="editorial-heading" id="openingHeading">Dear Lahari, this one's all about you.</h2>
+              <p class="editorial-body" id="openingMessage"></p>
+
+              <div class="degree-pill-card spotify-card-accent">
+                <div class="pill-badge">BBA LL.B.</div>
+                <div class="pill-details">
+                  <strong>KL University</strong>
+                  <span>Academic Journey • 2021–2026</span>
+                </div>
+              </div>
+
+              <button class="turn-page-cta" type="button" data-next>
+                TURN THE PAGE <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="opening-photo-col">
+              <figure class="polaroid-frame tilt-right">
+                <div class="tape-strip"></div>
+                <img id="openingPhoto" src="" alt="Vennam Lahari portrait" loading="lazy" />
+                <figcaption class="handwritten-caption" id="openingPhotoCaption"></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: FIVE YEARS UNDER INVESTIGATION -->
+      <section class="scene book-page" id="scene-2" data-scene="2" aria-label="Five Years Under Investigation">
+        <div class="page-paper corkboard-paper">
+          <div class="board-header">
+            <div>
+              <span class="legal-tag">CASE EVIDENCE • 2021–2026</span>
+              <h2 class="editorial-heading">Five Years Under Investigation</h2>
+              <p class="board-hint">Click any Polaroid to flip &amp; read the memory. Watch the red threads spell <strong>LAHARI</strong>.</p>
+            </div>
+            <div class="thread-progress-pill" id="threadProgressPill">
+              <span class="dot-live"></span>
+              <span id="threadCountText">0 / 8 Exhibits Examined</span>
+            </div>
+          </div>
+
+          <div class="corkboard-stage" id="corkboardStage">
+            <!-- SVG Layer for animated burgundy/red connecting-dots threads forming LAHARI -->
+            <svg class="lahari-thread-svg" id="lahariThreadSvg" viewBox="0 0 740 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <!-- L -->
+              <path class="thread-path" data-letter="L" d="M 65 55 L 65 205 L 135 205" />
+              <!-- A -->
+              <path class="thread-path" data-letter="A1" d="M 175 205 L 215 55 L 255 205 M 190 155 L 240 155" />
+              <!-- H -->
+              <path class="thread-path" data-letter="H" d="M 300 55 L 300 205 M 370 55 L 370 205 M 300 130 L 370 130" />
+              <!-- A -->
+              <path class="thread-path" data-letter="A2" d="M 415 205 L 455 55 L 495 205 M 430 155 L 480 155" />
+              <!-- R -->
+              <path class="thread-path" data-letter="R" d="M 540 205 L 540 55 L 595 55 Q 625 55 625 92 Q 625 130 595 130 L 540 130 M 582 130 L 628 205" />
+              <!-- I -->
+              <path class="thread-path" data-letter="I" d="M 670 55 L 710 55 M 690 55 L 690 205 M 670 205 L 710 205" />
+              <!-- Connecting-the-dots nodes -->
+              <g class="thread-dots">
+                <circle class="thread-dot" cx="65" cy="55" r="5" />
+                <circle class="thread-dot" cx="65" cy="205" r="5" />
+                <circle class="thread-dot" cx="135" cy="205" r="5" />
+                <circle class="thread-dot" cx="175" cy="205" r="5" />
+                <circle class="thread-dot" cx="215" cy="55" r="5" />
+                <circle class="thread-dot" cx="255" cy="205" r="5" />
+                <circle class="thread-dot" cx="300" cy="55" r="5" />
+                <circle class="thread-dot" cx="300" cy="205" r="5" />
+                <circle class="thread-dot" cx="370" cy="55" r="5" />
+                <circle class="thread-dot" cx="370" cy="205" r="5" />
+                <circle class="thread-dot" cx="415" cy="205" r="5" />
+                <circle class="thread-dot" cx="455" cy="55" r="5" />
+                <circle class="thread-dot" cx="495" cy="205" r="5" />
+                <circle class="thread-dot" cx="540" cy="55" r="5" />
+                <circle class="thread-dot" cx="540" cy="205" r="5" />
+                <circle class="thread-dot" cx="628" cy="205" r="5" />
+                <circle class="thread-dot" cx="690" cy="55" r="5" />
+                <circle class="thread-dot" cx="690" cy="205" r="5" />
+              </g>
+            </svg>
+
+            <!-- Polaroid Grid injected by js/memory-board.js -->
+            <div class="polaroid-board-grid" id="polaroidBoardGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: HER FAMILY -->
+      <section class="scene book-page" id="scene-3" data-scene="3" aria-label="Her Family">
+        <div class="page-paper blush-ivory-paper">
+          <div class="scrapbook-header">
+            <span class="legal-tag">CHAPTER IV • ROOTS &amp; HOME</span>
+            <h2 class="editorial-heading" id="familyHeading">Her Family</h2>
+            <p class="editorial-subtitle" id="familySubheading"></p>
+          </div>
+
+          <div class="family-layout">
+            <div class="family-photos-col">
+              <figure class="polaroid-frame large-polaroid tilt-left">
+                <div class="tape-strip"></div>
+                <img id="familyMainPhoto" src="" alt="Lahari with her family" loading="lazy" />
+                <figcaption class="handwritten-caption">Home is where your story began</figcaption>
+              </figure>
+              <div class="mini-polaroid-row" id="familyMiniRow"></div>
+            </div>
+
+            <div class="family-letter-col">
+              <div class="envelope-container" id="familyEnvelope">
+                <div class="envelope-sealed-view">
+                  <div class="envelope-flap"></div>
+                  <div class="envelope-body">
+                    <p class="envelope-label">A Letter From Your Family</p>
+                    <button class="wax-seal-btn" type="button" data-open-envelope="familyEnvelope">
+                      <span>OPEN SEAL</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="letter-unfolded" aria-hidden="true">
+                  <h3 class="handwritten-heading" id="familyLetterGreeting"></h3>
+                  <div class="letter-body" id="familyLetterBody"></div>
+                  <p class="handwritten-signoff" id="familyLetterSignOff"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: HER SISTER -->
+      <section class="scene book-page" id="scene-4" data-scene="4" aria-label="Her Sister">
+        <div class="page-paper blush-paper">
+          <div class="floral-corner top-left" aria-hidden="true">✿ ❀</div>
+          <div class="floral-corner bottom-right" aria-hidden="true">❀ ✿</div>
+
+          <div class="sister-layout">
+            <div class="sister-photo-col">
+              <h2 class="handwritten-title" id="sisterHeading">For My Forever Sister</h2>
+              <p class="editorial-subtitle" id="sisterSubheading"></p>
+              <figure class="polaroid-frame tilt-right">
+                <div class="tape-strip"></div>
+                <img id="sisterPhoto" src="" alt="Lahari and her sister" loading="lazy" />
+                <figcaption class="handwritten-caption" id="sisterPhotoCaption"></figcaption>
+              </figure>
+            </div>
+
+            <div class="sister-letter-col">
+              <div class="envelope-container heart-theme" id="sisterEnvelope">
+                <div class="envelope-sealed-view">
+                  <div class="envelope-flap"></div>
+                  <div class="envelope-body">
+                    <p class="envelope-label">From Your Sister</p>
+                    <button class="heart-seal-btn" type="button" data-open-envelope="sisterEnvelope" aria-label="Break heart seal to read sister's letter">
+                      ♥
+                    </button>
+                    <span class="tap-hint">Tap the heart seal</span>
+                  </div>
+                </div>
+                <div class="letter-unfolded" aria-hidden="true">
+                  <h3 class="handwritten-heading" id="sisterLetterGreeting"></h3>
+                  <div class="letter-body" id="sisterLetterBody"></div>
+                  <p class="handwritten-signoff" id="sisterLetterSignOff"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: THE PEOPLE WHO MADE IT MAGIC -->
+      <section class="scene book-page" id="scene-5" data-scene="5" aria-label="The People Who Made It Magic">
+        <div class="page-paper ivory-paper">
+          <div class="scrapbook-header">
+            <span class="legal-tag">LINER NOTES • FRIENDSHIP ARCHIVE</span>
+            <h2 class="editorial-heading">The People Who Made It Magic</h2>
+            <p class="editorial-subtitle">Tap any memory card to flip it over and read the note behind the smile.</p>
+          </div>
+
+          <div class="witness-grid" id="witnessGrid"></div>
+        </div>
+      </section>
+
+      <!-- SCENE 7: THE FINAL VERDICT -->
+      <section class="scene book-page" id="scene-6" data-scene="6" aria-label="The Final Verdict">
+        <div class="page-paper ivory-paper verdict-stage">
+          <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+          <div class="certificate-frame">
+            <div class="certificate-inner">
+              <p class="cert-court" id="certCourt">THE COURT OF LIFE</p>
+              <div class="cert-divider">✦</div>
+              <p class="cert-citation" id="certCitation"></p>
+
+              <div class="verdict-box">
+                <span class="verdict-label">VERDICT:</span>
+                <span class="verdict-value" id="verdictValue">EXCEPTIONAL</span>
+              </div>
+
+              <p class="cert-closing" id="certClosing"></p>
+
+              <div class="cert-footer">
+                <div class="cert-seal" aria-hidden="true">KL • 2026</div>
+                <div class="approved-stamp" id="approvedStamp">APPROVED</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 8: A LETTER FROM HER BROTHER -->
+      <section class="scene book-page" id="scene-7" data-scene="7" aria-label="A Letter From Her Brother">
+        <div class="page-paper pure-ivory-paper">
+          <div class="brother-stage">
+            <p class="brother-preface" id="brotherPreface"></p>
+
+            <div class="envelope-container brother-envelope" id="brotherEnvelope">
+              <div class="envelope-sealed-view">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                  <p class="envelope-label">For Lahari, From Your Brother</p>
+                  <button class="wax-seal-btn" type="button" data-open-envelope="brotherEnvelope">
+                    <span>OPEN LETTER</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="letter-unfolded brother-letter-card" aria-hidden="true">
+                <div class="brother-letter-grid">
+                  <div class="brother-letter-text">
+                    <h3 class="handwritten-heading" id="brotherGreeting"></h3>
+                    <div class="letter-body" id="brotherBody"></div>
+                    <p class="handwritten-signoff" id="brotherSignOff"></p>
+                  </div>
+                  <div class="brother-photo-col">
+                    <figure class="polaroid-frame tilt-right">
+                      <div class="tape-strip"></div>
+                      <img id="brotherFinalPhoto" src="" alt="Final keepsake photograph" loading="lazy" />
+                      <figcaption class="handwritten-caption" id="brotherPhotoCaption"></figcaption>
+                    </figure>
+                  </div>
+                </div>
+
+                <div class="forever-action">
+                  <button class="forever-btn" id="keepForeverBtn" type="button">
+                    KEEP THIS LITTLE PIECE OF FOREVER
+                  </button>
+                  <p class="forever-toast" id="foreverToast" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bottom Page Navigation -->
+  <nav class="book-nav hidden" id="bookNav" aria-label="Page navigation">
+    <button class="nav-arrow-btn" id="prevBtn" type="button" aria-label="Previous page">
+      ← Previous
+    </button>
+    <div class="nav-dots" id="navDots" aria-hidden="true"></div>
+    <button class="nav-arrow-btn" id="nextBtn" type="button" aria-label="Next page">
+      Next →
+    </button>
+  </nav>
+
+  <!-- Main Application Entry -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
